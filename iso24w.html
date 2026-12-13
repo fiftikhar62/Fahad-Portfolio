@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO24W | Fahad Iftikhar</title>
+    <meta name="description" content="Industrial isolated 24 W flyback converter: Altium PCB design, LTspice functional simulation and Blender visualization.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar--solid" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Fahad Iftikhar</a>
+            <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<main class="iso-case container">
+<a class="project-link" href="index.html#iso24w">← Back to projects</a>
+<header class="iso-header"><p class="iso-eyebrow">HARDWARE ENGINEERING · DECEMBER 2026 · REV 1.0</p><h1>Industrial Isolated DC/DC Flyback Converter</h1><p>ISO24W · 24 W power supply design, four-layer PCB development and functional circuit simulation.</p><div class="iso-links"><a class="iso-button" href="https://github.com/fiftikhar62/Industrial-Isolated-DC-DC-Flyback-Converter" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a><a class="project-link" href="https://github.com/fiftikhar62/Industrial-Isolated-DC-DC-Flyback-Converter/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Portfolio release v1.0.0 ↗</a></div></header>
+<img class="iso-cover" src="assets/iso24w/PCB.png" alt="Original Blender visualization of ISO24W PCB">
+<div class="iso-metrics"><div><strong>24.2054 V</strong><span>Average output voltage</span></div><div><strong>88.09%</strong><span>Simulated power-stage efficiency</span></div><div><strong>18.72 mV</strong><span>Peak-to-peak output ripple</span></div><div><strong>24.4126 W</strong><span>Average output power</span></div></div>
+<p class="iso-note">Results from the fully wired revision 2 simulation at 24 V input and 24 Ω load. Not measured hardware performance.</p>
+<section><h2>Project overview</h2><p>Designed a compact isolated DC/DC supply based on TI PMP11047, modified for the project requirements. The workflow spans hierarchical schematic capture, component selection, library development, PCB placement and routing, manufacturing documentation, functional simulation and 3D visualization.</p></section>
+<section><h2>3D PCB visualization</h2><p>Original 20-second Full HD Blender animation showing the PCB and component geometry.</p><video controls playsinline preload="none" poster="assets/iso24w/PCB.png" src="assets/iso24w/pcb-animation.mp4" aria-label="ISO24W PCB animation">Your browser does not support video playback.</video><a class="project-link" href="assets/iso24w/pcb-animation.mp4" download>Download MP4</a></section>
+<section><h2>Design specifications</h2><table class="iso-table"><tbody><tr><th scope="row">Input design range</th><td>24–48 V DC</td></tr><tr><th scope="row">Rated output</th><td>24 V / 1 A / 24 W</td></tr><tr><th scope="row">Topology</th><td>Isolated flyback; CCM design target</td></tr><tr><th scope="row">Switching frequency</th><td>130 kHz nominal</td></tr><tr><th scope="row">PWM controller</th><td>TI LM5022</td></tr><tr><th scope="row">MOSFET</th><td>BSC520N15NS3G, 150 V</td></tr><tr><th scope="row">Transformer</th><td>Würth 750315252</td></tr><tr><th scope="row">Feedback</th><td>TL431AIDBZT + VOS617A</td></tr><tr><th scope="row">PCB</th><td>60.96 × 27.94 mm · four-layer FR4 · 1.6 mm nominal</td></tr><tr><th scope="row">Construction</th><td>35 µm nominal copper; 44 electronic components and 12 test points</td></tr><tr><th scope="row">Fabrication</th><td>56 through vias; 76 drill holes; proposed ENIG</td></tr></tbody></table></section>
+<section><h2>Architecture and PCB engineering</h2><div class="iso-architecture"><div><strong>Primary power stage</strong><p>LC input filter, LM5022 peak current mode control, MOSFET switching and TVS/diode clamp.</p></div><div><strong>Isolated transfer</strong><p>Würth flyback transformer and separated primary/secondary copper domains.</p></div><div><strong>Secondary power stage</strong><p>Diode rectification, RC snubber, capacitors and ferrite output filtering.</p></div><div><strong>Feedback and regulation</strong><p>TL431 shunt regulator and optocoupler feedback to COMP.</p></div></div><p>PCB design targets a nominal 4 mm isolation corridor with localized thermal copper and vias, short switching loops and current sense routing. Generated Gerber X2, IPC-2581, NC drill, BOM and pick-and-place outputs are retained privately pending review.</p></section>
+<section><h2>LTspice functional simulation</h2><p>Revision 2 was run in LTspice 24.0.12 with the Alternate solver, Gear integration, 27 °C, 40 ms transient and measurements over 35–40 ms.</p><a href="assets/iso24w/ltspice-wired-schematic.png"><img class="iso-schematic" loading="lazy" src="assets/iso24w/ltspice-wired-schematic.png" alt="Fully wired LTspice closed loop schematic"></a><table class="iso-table"><tbody><tr><th scope="row">Average input power</th><td>27.7135 W</td></tr><tr><th scope="row">Calculated output current</th><td>1.0086 A</td></tr><tr><th scope="row">Peak MOSFET VDS</th><td>63.5904 V</td></tr><tr><th scope="row">Peak sensed current including spikes</th><td>4.98837 A</td></tr><tr><th scope="row">Feedback reference</th><td>2.49652 V</td></tr></tbody></table><p>Behavioral controller and feedback models, substitute device models and a 0.02 Ω diagnostic input-inductor bypass were used. Efficiency excludes separately modeled supply/drive overhead. The original filter interaction and full input range remain unverified.</p></section>
+<section><h2>Original simulation waveforms</h2><p>Original captures from reference circuit 07; the final fully wired circuit 10 reproduced its average output voltage and power. Select any graph to view it at full resolution.</p><div class="iso-wavegrid"><figure><a href="assets/iso24w/01-output-voltage-regulation.png"><img loading="lazy" src="assets/iso24w/01-output-voltage-regulation.png" alt="LTspice Startup and regulation"></a><figcaption>Startup and regulation</figcaption></figure><figure><a href="assets/iso24w/02-mosfet-gate-source-voltage.png"><img loading="lazy" src="assets/iso24w/02-mosfet-gate-source-voltage.png" alt="LTspice MOSFET gate-source voltage"></a><figcaption>MOSFET gate-source voltage</figcaption></figure><figure><a href="assets/iso24w/03-mosfet-drain-source-voltage.png"><img loading="lazy" src="assets/iso24w/03-mosfet-drain-source-voltage.png" alt="LTspice MOSFET drain-source voltage"></a><figcaption>MOSFET drain-source voltage</figcaption></figure><figure><a href="assets/iso24w/04-primary-sensed-current.png"><img loading="lazy" src="assets/iso24w/04-primary-sensed-current.png" alt="LTspice Primary sensed current"></a><figcaption>Primary sensed current</figcaption></figure><figure><a href="assets/iso24w/05-secondary-diode-current.png"><img loading="lazy" src="assets/iso24w/05-secondary-diode-current.png" alt="LTspice Secondary diode current"></a><figcaption>Secondary diode current</figcaption></figure><figure><a href="assets/iso24w/06-output-voltage-ripple.png"><img loading="lazy" src="assets/iso24w/06-output-voltage-ripple.png" alt="LTspice Output voltage ripple"></a><figcaption>Output voltage ripple</figcaption></figure></div><p class="iso-note">Primary sensed current uses V(ISENSE)/0.1; the LTspice axis shows V, but numeric values represent A.</p></section>
+<section><h2>Engineering documentation</h2><div class="iso-docgrid"><a href="assets/iso24w/schematic.pdf" target="_blank" rel="noopener noreferrer"><strong>Electrical schematic</strong><span>PDF ↗</span></a><a href="assets/iso24w/fabrication.pdf" target="_blank" rel="noopener noreferrer"><strong>Fabrication drawings</strong><span>PDF ↗</span></a><a href="assets/iso24w/assembly.pdf" target="_blank" rel="noopener noreferrer"><strong>Assembly drawings</strong><span>PDF ↗</span></a><a href="assets/iso24w/simulation-presentation.pdf" target="_blank" rel="noopener noreferrer"><strong>Simulation presentation</strong><span>PDF ↗</span></a><a href="assets/iso24w/final-measurements.csv" target="_blank" rel="noopener noreferrer"><strong>Final simulation measurements</strong><span>CSV ↗</span></a><a href="https://github.com/fiftikhar62/Industrial-Isolated-DC-DC-Flyback-Converter/tree/main/simulation" target="_blank" rel="noopener noreferrer"><strong>Simulation files and instructions</strong><span>GitHub ↗</span></a></div></section>
+<section class="iso-validation"><h2>Verification and development status</h2><p>Engineering design and functional simulation only. The archived DRC reports 297 violations; no shorts, unrouted nets, track-width violations or violations of the configured 4 mm rule were reported. The design is not DRC clean, fabricated, experimentally tested or production qualified. Full input-range verification, original filter stability, thermal, EMC and insulation testing remain pending.</p><a class="project-link" href="https://github.com/fiftikhar62/Industrial-Isolated-DC-DC-Flyback-Converter/blob/main/docs/verification-status.md" target="_blank" rel="noopener noreferrer">Full verification status ↗</a></section>
+</main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Fahad Iftikhar. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
