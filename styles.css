@@ -1385,3 +1385,17 @@ html {
 @keyframes iso-fade{from{opacity:.35}to{opacity:1}}
 @media(max-width:768px){.iso-rotation-stage{flex:none;aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.iso-rotation .iso-rotation-slide.is-active{animation:none}}
+
+/* ISO24W carousel: avoid intrinsic aspect-ratio / grid height feedback. */
+.iso-feature{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;scroll-margin-top:calc(var(--nav-height) + 20px)}
+.iso-feature > .project-body{align-self:center;min-width:0}
+.iso-feature > .iso-rotation{position:relative;display:block;min-height:0;min-width:0;align-self:stretch;aspect-ratio:auto}
+.iso-feature .iso-rotation-stage{position:absolute;inset:0 0 48px;display:block;aspect-ratio:auto;min-height:0;overflow:hidden}
+.iso-feature .iso-rotation-controls{position:absolute;bottom:0;left:0;right:0;height:48px;box-sizing:border-box}
+.iso-feature .iso-rotation-slide{width:100%;height:100%;object-fit:contain}
+@media(max-width:768px){
+ .iso-feature{grid-template-columns:minmax(0,1fr)}
+ .iso-feature > .iso-rotation{display:block;align-self:auto}
+ .iso-feature .iso-rotation-stage{position:relative;inset:auto;aspect-ratio:16/10;width:100%}
+ .iso-feature .iso-rotation-controls{position:relative;inset:auto;height:48px}
+}
